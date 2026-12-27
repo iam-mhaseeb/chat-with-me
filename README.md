@@ -21,6 +21,12 @@ Cloudflare rebuilds the chat whenever you commit to your fork.
 
 Press **Sync fork** on your fork's GitHub page. Cloudflare then rebuilds the chat. If you and this repo changed the same lines, GitHub asks you to sort out the conflict first. Choose **Open pull request**, not **Discard commits**, which would delete your changes.
 
+### Quick deploy
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/iam-mhaseeb/chat-with-me)
+
+One click, but no updates: Cloudflare makes a separate copy of this repo in your GitHub or GitLab account, so there's no **Sync fork** later. Once it's online, edit `config.yaml` and `content/` in that copy.
+
 ## Write your notes
 
 Each markdown file in `content/` is a page of notes. Add, rename or delete files as you like.
