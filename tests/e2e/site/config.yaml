@@ -1,0 +1,8 @@
+name: Ada Lovelace
+email: ada@example.com
+tagline: Builds engines.
+suggestions: [What are you building right now?, Tell me about your experience, What's your tech stack?, How can I get in touch?]
+links:
+  - { label: GitHub, url: https://github.com/example }
+newsletter: https://ada.substack.com
+turnstile_site_key: test-site-key

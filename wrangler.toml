@@ -1,0 +1,43 @@
+name = "chat-with-me"
+main = "src/worker/index.js"
+compatibility_date = "2026-10-01"
+
+# Turns config.yaml and content/ into dist/. Runs before `wrangler dev` and `wrangler deploy`.
+[build]
+command = "node scripts/build.mjs"
+watch_dir = ["config.yaml", "content", "public", "src"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[ai]
+binding = "AI"
+
+# The KV namespace and D1 database have no IDs on purpose: Cloudflare creates them on the first
+# deploy. The chat also works without either one.
+
+# Answers to the suggested questions, kept for 7 days.
+[[kv_namespaces]]
+binding = "ANSWERS"
+
+# Questions visitors want answered by email. The Worker creates its own table.
+[[d1_databases]]
+binding = "DB"
+database_name = "chat-with-me-questions"
+
+# 10 chat messages per visitor per minute.
+[[ratelimits]]
+name = "CHAT_LIMITER"
+namespace_id = "7301"
+simple = { limit = 10, period = 60 }
+
+# 3 "email me the answer" requests per visitor per minute.
+[[ratelimits]]
+name = "ASK_LIMITER"
+namespace_id = "7302"
+simple = { limit = 3, period = 60 }
+
+[observability]
+enabled = true

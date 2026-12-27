@@ -1,0 +1,38 @@
+{
+  "name": "chat-with-me",
+  "version": "1.0.0",
+  "description": "A chat page that answers questions about you, from notes you write in markdown. Runs on Cloudflare Workers AI.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build:site": "node scripts/build.mjs",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "dompurify": "3.5.2",
+    "js-yaml": "5.6.1",
+    "marked": "18.4.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "wrangler": "4.177.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "AI": {
+        "description": "Workers AI writes the answers. The Workers Free plan includes 10,000 Neurons a day; after that the chat answers by quoting your notes until the next day."
+      },
+      "ANSWERS": {
+        "description": "Keeps answers to the suggested questions for 7 days, so they cost nothing to repeat."
+      },
+      "DB": {
+        "description": "Keeps questions that visitors ask you to answer by email, for about 90 days."
+      }
+    }
+  }
+}

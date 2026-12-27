@@ -1,0 +1,41 @@
+# Everything about you that isn't in content/. Only name and email are required.
+# Everything here is public: visitors can read it.
+
+name: Sam Rivera
+# Shown when the chat can't answer something, and where visitors' questions are sent.
+email: sam@example.com
+
+# One line under your name.
+tagline: I build small software tools and write about what I learn.
+# One or two sentences for the AI about who you are. Uses the tagline if empty.
+summary: Sam Rivera is a software engineer who builds small web tools.
+
+# Your website, if you have one.
+website: ""
+# A picture: a file in public/ (like /me.jpg) or a full https:// address. Shows your initials if empty.
+avatar: ""
+# Button and link colour, as a hex code. Leave empty for blue.
+accent: ""
+
+# The questions shown before the first message. Pick ones your notes answer.
+suggestions:
+  - What are you building right now?
+  - Tell me about your experience
+  - What's your tech stack?
+  - How can I get in touch?
+
+# Extra instructions for the AI, such as tone or topics to bring up.
+instructions: ""
+
+# Other places to find you.
+links:
+  - label: GitHub
+    url: https://github.com/example
+
+# Optional extras (see the README).
+# A Substack address adds a subscribe box under the first answer about your writing.
+newsletter: ""
+# A Cal.com or Calendly address adds a "Book a call" button when someone asks about working with you.
+booking: ""
+# Public site key for the Cloudflare Turnstile bot check. Also needs the TURNSTILE_SECRET_KEY secret.
+turnstile_site_key: ""
