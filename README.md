@@ -16,6 +16,17 @@ Until you do step 2, the chat answers as Sam Rivera, who is made up.
 
 **Everything in `config.yaml` and `content/` is public.** The page downloads your notes so it can search them, so don't put anything there that you wouldn't publish. That includes your email address.
 
+### Or fork it, to get updates
+
+The button makes a separate copy that isn't linked to this repo. If you'd like new versions later, deploy a fork instead:
+
+1. [Fork this repo](https://github.com/iam-mhaseeb/chat-with-me/fork) on GitHub.
+2. In the [Cloudflare dashboard](https://dash.cloudflare.com/?to=/:account/workers-and-pages), choose **Create application**, then **GitHub**, and pick your fork.
+3. Keep the name `chat-with-me` and the suggested settings, and deploy. Cloudflare creates the storage and database for you.
+4. Edit `config.yaml` and `content/` in your fork, as above.
+
+To update, press **Sync fork** on your fork's GitHub page. Cloudflare then rebuilds the chat. If you and this repo changed the same lines, GitHub asks you to sort out the conflict first. Choose **Open pull request**, not **Discard commits**, which would delete your changes.
+
 ## Write your notes
 
 Each markdown file in `content/` is a page of notes. Add, rename or delete files as you like.
