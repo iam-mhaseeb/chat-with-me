@@ -2,30 +2,24 @@
 
 A chat page that answers questions about you, in your voice, using only notes you write in markdown. It runs on your own Cloudflare account and works on the free plan.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/iam-mhaseeb/chat-with-me)
-
 ![The chat page answering a question about a project](docs/chat.png)
 
 ## Deploy it
 
-1. Press **Deploy to Cloudflare** above. Cloudflare copies this repo to your GitHub or GitLab account, creates what the chat needs and puts it online at a `workers.dev` address. There are no keys to fill in.
-2. In your copy of the repo, edit [`config.yaml`](config.yaml) (your name, email and suggested questions) and the files in [`content/`](content) (what the chat knows).
-3. Commit. Cloudflare rebuilds the chat by itself.
+You need a GitHub account and a free Cloudflare account. There are no keys to fill in.
 
-Until you do step 2, the chat answers as Sam Rivera, who is made up.
+1. [Fork this repo](https://github.com/iam-mhaseeb/chat-with-me/fork) on GitHub.
+2. In your fork, edit [`config.yaml`](config.yaml) (your name, email and suggested questions) and the files in [`content/`](content) (what the chat knows). Until you do, the chat answers as Sam Rivera, who is made up.
+3. In the [Cloudflare dashboard](https://dash.cloudflare.com/?to=/:account/workers-and-pages), choose **Create application**, then **GitHub**, and pick your fork.
+4. Keep the name `chat-with-me` and the suggested settings, and deploy. Cloudflare creates the storage and database, and puts the chat online at a `workers.dev` address.
+
+Cloudflare rebuilds the chat whenever you commit to your fork.
 
 **Everything in `config.yaml` and `content/` is public.** The page downloads your notes so it can search them, so don't put anything there that you wouldn't publish. That includes your email address.
 
-### Or fork it, to get updates
+### Get updates
 
-The button makes a separate copy that isn't linked to this repo. If you'd like new versions later, deploy a fork instead:
-
-1. [Fork this repo](https://github.com/iam-mhaseeb/chat-with-me/fork) on GitHub.
-2. In the [Cloudflare dashboard](https://dash.cloudflare.com/?to=/:account/workers-and-pages), choose **Create application**, then **GitHub**, and pick your fork.
-3. Keep the name `chat-with-me` and the suggested settings, and deploy. Cloudflare creates the storage and database for you.
-4. Edit `config.yaml` and `content/` in your fork, as above.
-
-To update, press **Sync fork** on your fork's GitHub page. Cloudflare then rebuilds the chat. If you and this repo changed the same lines, GitHub asks you to sort out the conflict first. Choose **Open pull request**, not **Discard commits**, which would delete your changes.
+Press **Sync fork** on your fork's GitHub page. Cloudflare then rebuilds the chat. If you and this repo changed the same lines, GitHub asks you to sort out the conflict first. Choose **Open pull request**, not **Discard commits**, which would delete your changes.
 
 ## Write your notes
 
@@ -126,7 +120,7 @@ npm install
 npm run dev
 ```
 
-To deploy from your computer instead of using the button, run `npm run deploy`.
+To deploy from your computer instead, run `npm run deploy`.
 
 ### Tests
 
