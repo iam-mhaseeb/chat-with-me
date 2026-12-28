@@ -1,6 +1,10 @@
 # Chat with me
 
-A chat page that answers questions about you, in your voice, using only notes you write in markdown. It runs on your own Cloudflare account and works on the free plan.
+**Create an AI version of yourself that people can actually chat with.**
+
+Write a few notes about your work, your projects and your story. Visitors ask whatever they want to know, and your AI answers as you, from what you wrote. When it doesn't have an answer, they can leave the question for the real you.
+
+It's open source, runs on your own Cloudflare account and works on the free plan. Share it as a link or put it on your website.
 
 ![The chat page answering a question about a project](docs/chat.png)
 
