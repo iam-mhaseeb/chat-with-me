@@ -1,7 +1,7 @@
 {
   "name": "chat-with-me",
   "version": "1.0.0",
-  "description": "A chat page that answers questions about you, from notes you write in markdown. Runs on Cloudflare Workers AI.",
+  "description": "Create an AI version of yourself that people can actually chat with. Answers from your own notes and runs on Cloudflare Workers AI.",
   "private": true,
   "license": "MIT",
   "type": "module",
